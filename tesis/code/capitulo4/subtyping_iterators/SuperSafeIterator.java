@@ -1,6 +1,5 @@
 import java.util.*;
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("SuperSafeIterator")
 public class SuperSafeIterator implements Iterator {

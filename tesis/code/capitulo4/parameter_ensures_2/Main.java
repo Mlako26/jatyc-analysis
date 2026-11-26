@@ -1,5 +1,4 @@
-import jatyc.lib.Requires;
-import jatyc.lib.Ensures;
+import jatyc.lib.*;
 
 public class Main {
   public static void main(String args[]) throws Exception {

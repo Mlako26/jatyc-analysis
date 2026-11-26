@@ -5,5 +5,3 @@ public void moveRight(@Requires("TopLeft") Robot robot) {
 private void moveLeft(@Requires({"TopRight", "BotRight"}) Robot robot) {
   robot.moveLeft();
 }
-
-

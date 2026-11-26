@@ -17,7 +17,7 @@ public class Robot {
     }
   }
 
-  public void moveRight() {return;}
-  public void moveUp() {return;}
-  public void moveDown() {return;}
+  public void moveRight() { return; }
+  public void moveUp() { return; }
+  public void moveDown() { return; }
 }

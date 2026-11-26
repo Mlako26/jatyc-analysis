@@ -1,5 +1,4 @@
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("Iterator")
 public interface Iterator {

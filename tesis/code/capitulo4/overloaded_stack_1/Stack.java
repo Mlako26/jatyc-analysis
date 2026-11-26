@@ -5,7 +5,7 @@ import jatyc.lib.Nullable;
 
 @Typestate("StackProtocol")
 public class Stack {
-    private int[] stack;
+	private int[] stack;
 	private int size;
 	private int top;
 
@@ -13,7 +13,7 @@ public class Stack {
 		this.size = size;
 		this.stack = new int[this.size];
 		this.top = -1;
-  	}
+	}
 
 	public boolean isEmpty() {
 		return this.top == -1;

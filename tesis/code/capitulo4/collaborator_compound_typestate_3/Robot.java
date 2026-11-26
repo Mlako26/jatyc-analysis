@@ -1,17 +1,14 @@
-import java.io.FileReader;
-import java.io.IOException;
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("RobotProtocol")
 public class Robot {
-    private int x;
-    private int y;
+  private int x;
+  private int y;
 
 	public Robot() {
 		this.x = 0;
-      	this.y = 0;
-  	}
+    this.y = 0;
+  }
 
 	public void moveLeft() {
 		this.x--;

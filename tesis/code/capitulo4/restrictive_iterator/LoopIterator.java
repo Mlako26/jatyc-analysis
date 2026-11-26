@@ -1,6 +1,5 @@
 import java.util.*;
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("LoopIterator")
 public class LoopIterator implements Iterator {
