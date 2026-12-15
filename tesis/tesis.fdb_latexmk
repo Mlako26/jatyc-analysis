@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex tesis"] 1796647243.58172 "tesis.aux" "tesis.bbl" "tesis" 1796648800.64479 0
+["bibtex tesis"] 1797378417.85506 "tesis.aux" "tesis.bbl" "tesis" 1797378669.43543 0
   "./tesis.bib" 1795402655.74189 11483 e9fe29d677394ba872f55b83fb619647 ""
   "d:/texlive/2026/texmf-dist/bibtex/bst/base/plain.bst" 1788543082.26116 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
-  "tesis.aux" 1796648799.51454 50224 c41940b71e7f65bd9bc71b72b47948be "pdflatex"
+  "tesis.aux" 1797378668.25725 50224 2ae855f4e3fb67e0afec929b24eb91f2 "pdflatex"
   (generated)
   "tesis.bbl"
   "tesis.blg"
   (rewritten before read)
-["pdflatex"] 1796648796.89372 "c:/Users/mlako/OneDrive/Desktop/Stuff/Facultad/tesis/jatyc-analysis/tesis/tesis.tex" "tesis.pdf" "tesis" 1796648800.64573 0
+["pdflatex"] 1797378665.5596 "c:/Users/mlako/OneDrive/Desktop/Stuff/Facultad/tesis/jatyc-analysis/tesis/tesis.tex" "tesis.pdf" "tesis" 1797378669.43674 0
   "abs_esp.tex" 1795405928.93224 2045 e0903b4e0e0437081fa95ad234249002 ""
   "c:/Users/mlako/OneDrive/Desktop/Stuff/Facultad/tesis/jatyc-analysis/tesis/tesis.tex" 1795993237.436 3890 dd858d9ab119f0054fbe430ace4628b6 ""
   "caratula.tex" 1788613547.29524 791 4bb3bc104a5e76a7619c16846e7acea1 ""
@@ -91,7 +91,7 @@
   "code/capitulo4/underspecified_iterator/ClientCode.java" 1795402655.72584 240 696f5ef26b2c76c3cdcb12f02d1509fb ""
   "code/capitulo4/underspecified_iterator/UnderspecifiedIterator.java" 1795402655.72584 389 d07255fe2adc83e87390eba066ea3de1 ""
   "code/capitulo4/underspecified_iterator/UnderspecifiedIterator.protocol" 1795402655.72584 145 63fbba35d2adbcaca51bccc7d2feb3f0 ""
-  "conclusion.tex" 1795403287.52852 9709 2f730a070983f7456901162d7012221b ""
+  "conclusion.tex" 1797378664.71655 9702 ff49e604f3d3f63df7ea3a18781dd59c ""
   "d:/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1788544803.50222 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "d:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1788543463.08449 1328 c834bbb027764024c09d3d2bf908b5f0 ""
   "d:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1788543463.08449 1324 c910af8c371558dc20f2d7822f66fe64 ""
@@ -274,15 +274,15 @@
   "d:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1788571999 3658229 daabc2d3605b95a01a6b06b0493e9c90 ""
   "d:/texlive/2026/texmf.cnf" 1788571889.79398 713 baa45e065482d44c4cd81b98ef72c63b ""
   "dedicatoria.tex" 1795402655.72584 63 c6425541ed2c8517d997ba30e8fb2655 ""
-  "experimentacion.tex" 1795402655.72584 88387 69c9830d959b0f5eb0406cfdcde6bf28 ""
+  "experimentacion.tex" 1797378413.35927 84643 f50efd37dabaabaa1173b0899efe5de4 ""
   "introduccion.tex" 1795993689.76202 4305 39dcb390f027a8fd00b57bc999e93e60 ""
   "jatyc.tex" 1796648796.06038 60399 fc38b1240e16212345f6ce5c55fe55eb ""
   "logofcen.pdf" 1280949812 39758 9bdae1f60233e50ba5e4e659fa2e6078 ""
-  "tesis.aux" 1796648799.51454 50224 c41940b71e7f65bd9bc71b72b47948be "pdflatex"
-  "tesis.bbl" 1796647244.02532 5904 63422d7484cef4ce9360f51e39460689 "bibtex tesis"
+  "tesis.aux" 1797378668.25725 50224 2ae855f4e3fb67e0afec929b24eb91f2 "pdflatex"
+  "tesis.bbl" 1797378418.28538 5904 63422d7484cef4ce9360f51e39460689 "bibtex tesis"
   "tesis.cls" 1312502354 36659 469a5b174f6a5f4de348ff19f86a677d ""
-  "tesis.out" 1796648799.52656 6558 26c71767a76f8df8f8b27a1b575583c6 "pdflatex"
-  "tesis.toc" 1796648799.52806 4426 636fc08e1a278438b8f1e273f0597ff9 "pdflatex"
+  "tesis.out" 1797378668.26776 6558 26c71767a76f8df8f8b27a1b575583c6 "pdflatex"
+  "tesis.toc" 1797378668.26976 4426 96be8d552c2bfa7421a2631ee93d6715 "pdflatex"
   "trabajos_relacionados.tex" 1795998760.52821 14481 811d7a76c867934ba7cd0c43f0a7fec4 ""
   (generated)
   "tesis.aux"
