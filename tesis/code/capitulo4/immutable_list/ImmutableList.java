@@ -8,9 +8,9 @@ public class ImmutableList {
 
   @SuppressWarnings("all")
   public @Ensures("Immutable")static ImmutableList of(String s) {
-      ImmutableList list = new ImmutableList(s);
-      list.immutable();
-      return list;
+    ImmutableList list = new ImmutableList(s);
+    list.immutable();
+    return list;
   }
 
   public void add(String s) { return; }

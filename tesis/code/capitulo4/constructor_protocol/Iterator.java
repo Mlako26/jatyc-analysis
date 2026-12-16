@@ -1,5 +1,4 @@
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("Iterator")
 public class Iterator {
@@ -10,8 +9,10 @@ public class Iterator {
     this.items = items;
     this.index = 0;
   }
+
   public boolean hasNext() {
     return this.index < this.items.length;
   }
+
   public @Nullable int next() { return this.items[this.index++]; }
 }

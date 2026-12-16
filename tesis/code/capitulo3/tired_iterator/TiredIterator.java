@@ -1,21 +1,20 @@
 import java.util.*;
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("TiredIterator")
 public class TiredIterator implements Iterator {
-    private Object[] items;
-    private int index;
+  private Object[] items;
+  private int index;
 
-    public TiredIterator(Object[] items) {
-        this.items = items;
-        this.index = 0;
-    }
+  public TiredIterator(Object[] items) {
+    this.items = items;
+    this.index = 0;
+  }
 
-    public @Nullable Object next() throws RuntimeException { 
-        return this.items[this.index++];
-    }
+  public @Nullable Object next() throws RuntimeException { 
+    return this.items[this.index++];
+  }
 
-    public boolean hasNext() { return this.index < this.items.length; }
-    public void rest() {return;}
+  public boolean hasNext() { return this.index < this.items.length; }
+  public void rest() {return;}
 }

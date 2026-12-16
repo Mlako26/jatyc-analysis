@@ -1,7 +1,4 @@
-import java.io.FileReader;
-import java.io.IOException;
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("StackProtocol")
 public class Stack {
@@ -33,5 +30,5 @@ public class Stack {
 		return this.stack[this.top + 1];
 	}
 
-	public void close() {return;}
+	public void close() { return; }
 }

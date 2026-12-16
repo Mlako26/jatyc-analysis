@@ -81,57 +81,6 @@ En particular, el primer cliente, que nunca hace caer al robot, recibe los mismo
 
 En resumen, ambos experimentos sugieren que \textit{JaTyC} realiza una verificación modular: se analiza el uso de los objetos protocolados en cada clase por separado, pero el protocolo de un objeto padre parece no depender del de sus colaboradores internos. Una consecuencia es que la herramienta rechaza al controlador independientemente de cómo lo use el cliente, lo cual es conservador y puede reportar errores (falsos positivos) en programas que, vistos en conjunto, nunca harían caer al robot. Para que el controlador sea aceptado, debería garantizar por sí mismo que nunca viola el protocolo del robot, por ejemplo validando la dirección mediante métodos de control o reflejando en su propio protocolo las posiciones posibles del robot. Esto puede verse como un enfoque de \textit{JaTyC} basado en la división de responsabilidades y el encapsulamiento, donde cada objeto es el encargado de asegurarse de funcionar correctamente y cumplir con los protocolos. También puede entenderse como una decisión de diseño que prioriza la simplicidad del análisis a costa de expresividad.
 
-% Esto es respaldado por lo visto en la sección TODO, donde el algoritmo de análisis de clases repasa todas las posibles combinaciones de llamadas de métodos para una clase particular, realizando un seguimiento de los posibles estados para parámetros, valores de retorno y sus colaboradores internos.
-
-% \subsection{Finalización de Protocolo}
-
-% Por otro lado, realizamos experimentaciones enfocadas en la finalización de protocolos compuestos. Es decir, cómo reacciona la herramienta cuando uno de los dos protocolos termina antes que el otro.
-
-% Un primer caso sería que el objeto padre termine su protocolo antes que un colaborador interno. Nuestras pruebas buscaban entender si \textit{JaTyC} reportaría esto como un error, dado que potencialmente se perdería la referencia lineal del colaborador antes de que finalice su protocolo.
-
-% Similar a las pruebas anteriores, construimos una clase \texttt{Robot} simple como en la Figura \ref{exp:compound-4:robot}. La misma tiene un único método protocolado \texttt{rest()}, el cual hay que llamar para finalizar su protocolo. Por otro lado, creamos un controlador \texttt{RobotController} como en la Figura \ref{exp:compound-4:controller}. Este cuenta con un único método \texttt{turnOff()} para finalizar su protocolo, y nunca llama a \texttt{rest()} del robot.
-
-% \begin{figure}[htbp]
-% \centering
-% \begin{minipage}[c]{0.50\textwidth}
-%     \lstinputlisting[language=Java]{./code/capitulo4/collaborator_compound_typestate_4/Robot.java}
-% \end{minipage}
-% \hfill
-% \begin{minipage}[c]{0.46\textwidth}
-%     \lstinputlisting{./code/capitulo4/collaborator_compound_typestate_4/RobotProtocol.protocol}
-% \end{minipage}
-% \caption{Código y protocolo para un \texttt{Robot} con un solo método \texttt{rest()}.}
-% \label{exp:compound-4:robot}
-% \end{figure}
-
-% \begin{figure}[htbp]
-% \centering
-% \begin{minipage}[c]{0.50\textwidth}
-%     \lstinputlisting[language=Java]{./code/capitulo4/collaborator_compound_typestate_4/RobotController.java}
-% \end{minipage}
-% \hfill
-% \begin{minipage}[c]{0.46\textwidth}
-%     \lstinputlisting{./code/capitulo4/collaborator_compound_typestate_4/RobotControllerProtocol.protocol}
-% \end{minipage}
-% \caption{Código y protocolo para un \texttt{RobotController} con un solo método \texttt{turnOff()}.}
-% \label{exp:compound-4:controller}
-% \end{figure}
-
-% En la Figura \ref{exp:compound-4:error} se puede ver el código cliente analizado. En el mismo, simplemente se instancia un controlador y se finaliza su protocolo llamando a \texttt{turnOff()}. El error es claro, donde se menciona que el robot no finalizó el suyo, sino que terminó en su estado inicial \texttt{Init}, y determinó como culpable a la clase \texttt{RobotController}. Nuevamente \textit{JaTyC} no hace referencia a la clase cliente \texttt{Main}, y demuestra que reconoce propiamente que el cliente del robot no se encargó de finalizar su protocolo durante el programa.
-
-% \begin{figure}[htbp]
-%     \centering
-%     \lstinputlisting[language=Java]{./code/capitulo4/collaborator_compound_typestate_4/Main.java}
-%     \vspace{0.3cm}
-%     \lstinputlisting{./code/capitulo4/collaborator_compound_typestate_4/Error.txt}
-%     \caption{Errores reportados por \textit{JaTyC} al analizar el código del controlador en la Figura \ref{exp:compound-4:controller} y su respectivo código cliente \texttt{Main}.}
-%     \label{exp:compound-4:error}
-% \end{figure}
-
-% Por otro lado, nos preguntamos qué sucede si un colaborador interno termina su protocolo antes que el objeto padre.
-
-% TODO: revisar si quiero hablar de esto, no me parece super substancial, creo que las conclusiones son las mismas, donde jatyc simplemente lo toma al controlador como cliente.
-
 \section{Correctitud vs.\ Orden de Métodos}
 
 En general, el análisis de \textit{object protocols} se limita a verificar el orden correcto de las llamadas a métodos. Mientras que \textit{JaTyC} puede hacer mucho más que eso, como detectar posibles errores de puntero nulo o especificar \textit{typestates} esperados para parámetros o valores de retorno, nos preguntamos en qué medida tiene en cuenta el contenido de los métodos, y no solo lo que el protocolo predica sobre ellos. En principio, parecería no juzgar la \textbf{correctitud} de los métodos de un objeto protocolado, por lo que pueden ocurrir excepciones inesperadas incluso si se respeta su contrato. También puede suceder lo contrario: que un código sea correcto bajo cierta especificación y que \textit{JaTyC} reporte potenciales errores porque no se sigue algún protocolo. Resulta entonces interesante indagar cómo está limitada la herramienta en este aspecto, y cómo podemos utilizarla para que nuestro código se alinee con su especificación de correctitud.
@@ -264,7 +213,7 @@ Cuando la clase contaba con su propio protocolo, \textit{JaTyC} no detectó ning
     \label{exp:underspecified-iterator}
 \end{figure}
 
-El segundo experimento es su contraparte: probamos ``subespecificar'' el protocolo de un objeto, permitiendo más secuencias de métodos de las esperadas. Para ello construimos la clase \texttt{UnderspecifiedIterator} (Figura~\ref{exp:underspecified-iterator}), una implementación simple de la interfaz \texttt{Iterator} sin comportamientos particulares. Dado que no puede devolver más elementos una vez alcanzado el final de la colección, una nueva llamada a \texttt{next()} lanzaría una excepción. Sin embargo, esta clase está sujeta al mismo protocolo que el \texttt{LoopIterator} del experimento anterior, que permite llamar a \texttt{next()} en cualquier situación.
+El segundo experimento es su contraparte: probamos ``subespecificar'' el protocolo de un objeto, permitiendo más secuencias de métodos de las esperadas. Para ello construimos la clase \texttt{UnderspecifiedIterator} (Figura~\ref{exp:underspecified-iterator}), una implementación simple de \texttt{Iterator} sin nuevos comportamientos. Similar a la interfaz, no puede devolver más elementos una vez alcanzado el final de la colección, y una nueva llamada a \texttt{next()} en ese punto lanzaría una excepción. Sin embargo, esta clase está sujeta al mismo protocolo que el \texttt{LoopIterator} del experimento anterior, que permite llamar a \texttt{next()} en cualquier situación.
 
 Como era de esperar, \textit{JaTyC} no generó ningún error al compilar las clases. El cliente de la Figura~\ref{exp:underspecified-iterator:client} obtiene elementos dentro de un ciclo sin ninguna guarda, algo que el protocolo de la clase permite, por lo que el iterador termina excediendo el tamaño de la colección y el programa lanza una \texttt{java.lang.ArrayIndexOutOfBoundsException}.
 
@@ -279,7 +228,7 @@ Estas pruebas muestran que la herramienta es susceptible al error humano, donde 
 
 \section{Subtipado}
 
-En relación con las funcionalidades de subtipado de la herramienta, nos interesaba explorar sus capacidades, sobre todo por ser una de sus principales distinciones con Mungo. Realizamos varias pruebas para entender cómo funcionaba, qué cosas permitía y qué no.
+En relación con las funcionalidades de \textbf{subtipado} de la herramienta, nos interesaba explorar sus capacidades, sobre todo por ser una de sus principales distinciones con Mungo. Realizamos varias pruebas para entender cómo funcionaba, qué cosas permitía y qué no.
 
 Un primer acercamiento a esta funcionalidad puede verse en uno de los experimentos de la sección anterior (Figuras~\ref{exp:iterator_protocol} y~\ref{exp:loopiterator_protocol}), donde la clase \texttt{LoopIterator} implementaba la interfaz \texttt{Iterator}. Si observamos los protocolos, podemos apreciar que el de la clase \textbf{permite más secuencias de métodos} que el de su interfaz (protocolo padre). Con el código cliente de la Figura~\ref{exp:restrictive-iterator:client}, que instancia un objeto de tipo \texttt{LoopIterator}, \textit{JaTyC} no reporta ningún error a pesar de que se rompe el protocolo de su interfaz. Realizamos la misma prueba con el código cliente de la Figura~\ref{exp:restrictive-iterator:client_2}, donde en cambio el objeto se declara con el tipo de la interfaz \texttt{Iterator}, y esta vez la herramienta sí reportó un error de incumplimiento de protocolo.
 
@@ -603,12 +552,6 @@ Existen objetos que, según cómo se construyan, tienen distintos métodos dispo
 
 Un primer acercamiento fue agregar al protocolo los métodos propios de la versión mutable (los de modificación) y dejar el resto de los métodos como no protocolados. Luego, intentamos instanciar todas las versiones inmutables como referencias compartidas a un objeto cuyo protocolo ya finalizó, y las mutables como referencias lineales normales. En la Figura~\ref{exp:dropped-list} puede observarse un ejemplo de esto, donde la clase \texttt{DroppedList} tiene un método \texttt{add()} protocolado, y otros métodos, como \texttt{get()}, no protocolados y por lo tanto utilizables desde referencias compartidas. El constructor normal de la clase devuelve un objeto en el estado inicial del protocolo, y agregamos un método estático \texttt{of()}, el cual devuelve una instancia que ya finalizó el suyo.
 
-Con esto se busca que, al llamar al método estático, se devuelva una referencia inmutable, la cual no tiene acceso a métodos de modificación tales como \texttt{add()}. Si en cambio se utiliza el constructor convencional para instanciar un objeto, este tendrá acceso a todos los métodos, modelando la situación que queríamos inicialmente.
-
-En la Figura~\ref{exp:dropped-list:client} puede apreciarse el código cliente para esta clase, el cual utiliza ambas versiones, mutable e inmutable. En particular, intenta utilizar el método \texttt{add()} con la versión inmutable y la herramienta reporta un error. Por otro lado, la versión mutable de \texttt{DroppedList} es capaz de llamar a todos sus métodos.
-
-El problema con esta configuración es que asume que la versión inmutable no tiene un protocolo propio. Es decir, si quisiéramos darle un orden válido a sus operaciones, forzando a que los clientes la utilicen de forma correcta, necesitaríamos un modelado diferente. En cierta forma, necesitamos poder representar dos protocolos en uno, para instancias mutables e inmutables.
-
 \begin{figure}[htbp]
     \centering
     \lstinputlisting[language=Java]{./code/capitulo4/immutable_list/DroppedList.java}
@@ -617,6 +560,12 @@ El problema con esta configuración es que asume que la versión inmutable no ti
     \caption{Implementación y protocolo para \texttt{DroppedList}, la cual tiene variante inmutable.}
     \label{exp:dropped-list}
 \end{figure}
+
+Con esto se busca que, al llamar al método estático, se devuelva una referencia inmutable, la cual no tiene acceso a métodos de modificación tales como \texttt{add()}. Si en cambio se utiliza el constructor convencional para instanciar un objeto, este tendrá acceso a todos los métodos, modelando la situación que queríamos inicialmente.
+
+En la Figura~\ref{exp:dropped-list:client} puede apreciarse el código cliente para esta clase, el cual utiliza ambas versiones, mutable e inmutable. En particular, intenta utilizar el método \texttt{add()} con la versión inmutable y la herramienta reporta un error. Por otro lado, la versión mutable de \texttt{DroppedList} es capaz de llamar a todos sus métodos.
+
+El problema con esta configuración es que asume que la versión inmutable no tiene un protocolo propio. Es decir, si quisiéramos darle un orden válido a sus operaciones, forzando a que los clientes la utilicen de forma correcta, necesitaríamos un modelado diferente. En cierta forma, necesitamos poder representar dos protocolos en uno, para instancias mutables e inmutables.
 
 \begin{figure}[htbp]
     \centering
@@ -650,11 +599,7 @@ Por otro lado, si el objeto inmutable precisa de un protocolo propio pero con al
 
 Tanto en la documentación de la herramienta como en la tesis sobre su primera versión, en ningún momento se menciona que \textit{JaTyC} permita incluir dentro de un protocolo métodos que no pertenecen a la instancia, como los estáticos o los constructores. Esto tiene sentido, dado que la herramienta intenta razonar sobre el estado de un objeto en todo punto de su ciclo de vida, y estos métodos no le pertenecen a la instancia en sí. Incluso en el algoritmo detallado en la sección~\ref{alg:class-analisis}, los métodos estáticos se separan de los no estáticos y se analizan por separado, en cualquier orden.
 
-En particular, el método constructor de una clase no puede mencionarse dentro de los protocolos. Esto, o una funcionalidad similar, sería útil para, por ejemplo, permitir cambiar el protocolo según el método constructor utilizado. En la sección anterior logramos algo parecido: cambiamos el protocolo de la clase \texttt{ImmutableList} utilizando métodos estáticos de instanciación. De todos modos, para hacerlo tuvimos que agregar métodos como \texttt{immutable()} a la clase y al protocolo. Si bien este método puede interpretarse como una operación válida, como por ejemplo de congelamiento de la lista, en ese diseño se agregó solamente para poder cambiar de protocolo. Esto es un costo accidental por la falta de soporte de la herramienta y representa un método sin relevancia de modelado para la lista, lo cual agrega ruido y suele considerarse mal diseño. Poder distinguir entre protocolos según el método constructor facilitaría esto.
-
-Otro ejemplo práctico donde los constructores tienen influencia sobre los métodos disponibles de una instancia es la clase \texttt{Throwable}~\cite{java-docs:throwable}, nativa de Java. La misma tiene un método \texttt{initCause()} para inicializar la ``causa'' de la excepción, y solo puede llamarse una vez. Dado que hay constructores sobrecargados para la clase, una llamada al constructor con un argumento \texttt{cause} provoca que este método no pueda llamarse ni siquiera una vez para la instancia. En otras palabras, solamente puede llamarse a \texttt{initCause()} si en el constructor no se provee ya la causa.
-
-A pesar de saber de antemano que \textit{JaTyC} probablemente no permitía incluir a los métodos constructores dentro del protocolo, decidimos intentarlo en un pequeño experimento. En la Figura~\ref{exp:constructor} puede verse un protocolo para un iterador cuyo estado inicial solo incluye al método constructor. La herramienta reporta que este método \texttt{Iterator()} (el constructor) es requerido por el protocolo pero no está implementado. Esto tiene sentido, dado que probablemente lo interpreta como un método de instancia, mientras que el constructor sí estaba implementado, pero de la forma usual. Intentar quitar el tipo de retorno de la declaración en el protocolo, dejándola como \texttt{Iterator(int[]): HasNext} (similar a la declaración usual de un constructor), produce otro error de la herramienta por sintaxis de protocolo inválida.
+En particular, el \textbf{método constructor} de una clase no puede mencionarse dentro de los protocolos. Esto, o una funcionalidad similar, sería útil para, por ejemplo, permitir cambiar el protocolo según el método constructor utilizado. En la sección anterior logramos algo parecido: cambiamos el protocolo de la clase \texttt{ImmutableList} utilizando métodos estáticos de instanciación. De todos modos, para hacerlo tuvimos que agregar métodos como \texttt{immutable()} a la clase y al protocolo. Si bien este método puede interpretarse como una operación válida, como por ejemplo de congelamiento de la lista, en ese diseño se agregó solamente para poder cambiar de protocolo. Esto es un costo accidental por la falta de soporte de la herramienta y representa un método sin relevancia de modelado para la lista, lo cual agrega ruido y suele considerarse mal diseño. Poder distinguir entre protocolos según el método constructor facilitaría esto.
 
 \begin{figure}[htbp]
     \centering
@@ -665,6 +610,10 @@ A pesar de saber de antemano que \textit{JaTyC} probablemente no permitía inclu
     \label{exp:constructor}
 \end{figure}
 
+Otro ejemplo práctico donde los constructores tienen influencia sobre los métodos disponibles de una instancia es la clase \texttt{Throwable}~\cite{java-docs:throwable}, nativa de Java. La misma tiene un método \texttt{initCause()} para inicializar la ``causa'' de la excepción, y solo puede llamarse una vez. Dado que hay constructores sobrecargados para la clase, una llamada al constructor con un argumento \texttt{cause} provoca que este método no pueda llamarse ni siquiera una vez para la instancia. En otras palabras, solamente puede llamarse a \texttt{initCause()} si en el constructor no se provee ya la causa.
+
+A pesar de saber de antemano que \textit{JaTyC} probablemente no permitía incluir a los métodos constructores dentro del protocolo, decidimos intentarlo en un pequeño experimento. En la Figura~\ref{exp:constructor} puede verse un protocolo para un iterador cuyo estado inicial solo incluye al método constructor. La herramienta reporta que este método \texttt{Iterator()} (el constructor) es requerido por el protocolo pero no está implementado. Esto tiene sentido, dado que probablemente lo interpreta como un método de instancia, mientras que el constructor sí estaba implementado, pero de la forma usual. Intentar quitar el tipo de retorno de la declaración en el protocolo, dejándola como \texttt{Iterator(int[]): HasNext} (similar a la declaración usual de un constructor), produce otro error de la herramienta por sintaxis de protocolo inválida.
+
 Esto nos muestra que, efectivamente, \textit{JaTyC} no soporta el agregado de métodos constructores en sus protocolos.
 
 \section{Aliasing}
@@ -673,10 +622,6 @@ Esto nos muestra que, efectivamente, \textit{JaTyC} no soporta el agregado de m�
 Una particularidad de la herramienta es su manejo del \textbf{aliasing}, es decir, la situación en la que varias variables referencian al mismo objeto en memoria. \textit{JaTyC} permite mantener solamente una referencia lineal del objeto, la cual es capaz de llamar a todos sus métodos disponibles y de alterar su \textit{typestate}. El resto de las referencias son compartidas, y solamente pueden llamar a los métodos no mencionados por el protocolo. De este modo, la herramienta se asegura de que el estado de un objeto solo pueda ser alterado por una variable a la vez, y evita los problemas típicos que trae realizar análisis estático de código en presencia de aliasing.
 
 En esta sección quisimos profundizar sobre la capacidad de la herramienta para manejar el aliasing en situaciones interesantes. Para ello, presentamos dos grupos de experimentos. El primero estudia cómo se transfiere la linealidad cuando una referencia protocolada se pasa como argumento de un método, y qué rol cumple la anotación \texttt{@Ensures} en ese caso. El segundo estudia qué ocurre cuando se pretende entregar, mediante un método \textit{getter}, la referencia a un colaborador interno protocolado.
-
-Unas primeras pruebas son las realizadas en la sección~\ref{exp:ensures}, donde se verificó que la herramienta permitía el uso de la anotación \texttt{@Ensures} en parámetros de métodos. En ellas puede verse que, al pasar como argumento a un método una referencia lineal (con la anotación \texttt{@Requires}), la linealidad se transfiere al método llamado y la referencia local del cliente termina siendo compartida. Esto vuelve poco flexible la utilización de objetos protocolados en presencia de llamadas a métodos: el cliente siempre pierde la referencia lineal del objeto, y el método debe asegurarse de que el mismo finalice su protocolo. Por lo tanto, poder utilizar la anotación \texttt{@Ensures} permite que la posesión del objeto siga siendo del cliente original, y que la responsabilidad de finalizar su protocolo permanezca más cerca del lugar donde se instanció.
-
-Para completar el análisis del primer caso, probamos el comportamiento complementario: qué sucede cuando no se utiliza \texttt{@Ensures}. Esperábamos que \textit{JaTyC} requiera que el parámetro con referencia lineal finalice su protocolo antes de terminar el \textit{scope} del método. En la Figura~\ref{exp:parameter-ensures-3} mostramos el protocolo de una clase \texttt{Stack} muy similar a las anteriores, pero que solo puede transicionar a \texttt{end} al llamar al método \texttt{close()} (no hay estados descartables). Al lado puede observarse el mismo código cliente de la Figura~\ref{exp:parameter-ensures-1}, que cuenta con un método \texttt{pushToStack()} el cual anota al parámetro \texttt{stack} con \texttt{@Requires}, haciendo que la referencia sea lineal. Notemos que no se utilizó \texttt{@Ensures}, con lo cual esta linealidad no puede volver hacia el método \texttt{main()} al finalizar. Notemos también que no se llama al método \texttt{close()} para terminar el protocolo.
 
 \begin{figure}[htbp]
 \centering
@@ -690,6 +635,10 @@ Para completar el análisis del primer caso, probamos el comportamiento compleme
 \caption{Protocolo de una clase \texttt{Stack} que solo finaliza al llamar a \texttt{close()}. Al lado, el código cliente que utiliza el objeto.}
 \label{exp:parameter-ensures-3}
 \end{figure}
+
+Unas primeras pruebas son las realizadas en la sección~\ref{exp:ensures}, donde se verificó que la herramienta permitía el uso de la anotación \texttt{@Ensures} en parámetros de métodos. En ellas puede verse que, al pasar como argumento a un método una referencia lineal (con la anotación \texttt{@Requires}), la linealidad se transfiere al método llamado y la referencia local del cliente termina siendo compartida. Esto vuelve poco flexible la utilización de objetos protocolados en presencia de llamadas a métodos: el cliente siempre pierde la referencia lineal del objeto, y el método debe asegurarse de que el mismo finalice su protocolo. Por lo tanto, poder utilizar la anotación \texttt{@Ensures} permite que la posesión del objeto siga siendo del cliente original, y que la responsabilidad de finalizar su protocolo permanezca más cerca del lugar donde se instanció.
+
+Para completar el análisis del primer caso, probamos el comportamiento complementario: qué sucede cuando no se utiliza \texttt{@Ensures}. Esperábamos que \textit{JaTyC} requiera que el parámetro con referencia lineal finalice su protocolo antes de terminar el \textit{scope} del método. En la Figura~\ref{exp:parameter-ensures-3} mostramos el protocolo de una clase \texttt{Stack} muy similar a las anteriores, pero que solo puede transicionar a \texttt{end} al llamar al método \texttt{close()} (no hay estados descartables). Al lado puede observarse el mismo código cliente de la Figura~\ref{exp:parameter-ensures-1}, que cuenta con un método \texttt{pushToStack()} el cual anota al parámetro \texttt{stack} con \texttt{@Requires}, haciendo que la referencia sea lineal. Notemos que no se utilizó \texttt{@Ensures}, con lo cual esta linealidad no puede volver hacia el método \texttt{main()} al finalizar. Notemos también que no se llama al método \texttt{close()} para terminar el protocolo.
 
 En la Figura~\ref{exp:parameter-ensures-3:error} pueden verse los errores reportados por \textit{JaTyC}. El segundo menciona que, luego de delegar la referencia lineal en la llamada al método, la variable \texttt{stack} es compartida y por ende sus métodos protocolados (\texttt{isFull()}) ya no pueden ser llamados. Este es el mismo error que el reportado en la Figura~\ref{exp:parameter-ensures-1}. El primer error reporta lo que pretendíamos provocar: la pila no finalizó su protocolo, y se señala al método \texttt{pushToStack()} como el culpable. Esto nos muestra que efectivamente la transferencia de linealidad del objeto hacia el método sucedió, y que \textit{JaTyC} espera que con ella también se transfiera la responsabilidad de dejarlo en un estado final correcto.
 
@@ -759,9 +708,7 @@ En resumen, en esta sección vimos algunos ejemplos interesantes del manejo del 
 
 \section{Excepciones}
 
-Los protocolos interpretables por \textit{JaTyC} involucran una serie de \textit{typestates}, cada uno con un conjunto de métodos disponibles. Para cada método se define necesariamente el \textit{typestate} destino luego de ser llamado. Para algunos tipos particulares de valores de retorno, booleanos y enumeraciones, la herramienta permite definir no uno sino \textbf{múltiples estados destino} hacia los cuales se puede transicionar. Luego, el objeto transiciona hacia un estado u otro según los posibles resultados de llamar al método.
-
-Sin embargo, esta funcionalidad no cubre los casos en los que un método finaliza al lanzar una excepción. Si bien la herramienta permite definir el estado en el que termina un objeto luego de llamar a un método, e incluso hacerlo según el valor que devuelve, no permite definir transiciones cuando se lanzan excepciones esperadas, y mucho menos según el tipo de la excepción. Definir transiciones basadas en excepciones esperadas permitiría seguir utilizando objetos de forma segura luego de que sus métodos fallen, dado que la herramienta limitaría los métodos disponibles según lo intencionado por el desarrollador. A su vez, daría visibilidad a que estas excepciones pueden suceder, dejaría definido el estado del objeto posterior a ellas y haría que futuros cambios al programa contemplen estas posibilidades. Esta limitación está reconocida por la documentación de \textit{JaTyC}, como vimos en la sección~\ref{limitaciones}, pero de todos modos nos pareció interesante mencionarla.
+Los protocolos interpretables por \textit{JaTyC} involucran una serie de \textit{typestates}, cada uno con un conjunto de métodos disponibles. Para cada método se define necesariamente el \textit{typestate} destino luego de ser llamado. Para algunos tipos particulares de valores de retorno, booleanos y enumeraciones, la herramienta permite definir no uno sino múltiples estados destino hacia los cuales se puede transicionar. Luego, el objeto transiciona hacia un estado u otro según los posibles resultados de llamar al método.
 
 \begin{figure}[htbp]
     \centering
@@ -771,6 +718,8 @@ Sin embargo, esta funcionalidad no cubre los casos en los que un método finaliz
     \caption{Implementación de \texttt{Stack} que lanza excepciones ante operaciones inválidas y código cliente que la utiliza.}
     \label{exp:exception-stack}
 \end{figure}
+
+Sin embargo, esta funcionalidad no cubre los casos en los que un método finaliza al lanzar una \textbf{excepción}. Si bien la herramienta permite definir el estado en el que termina un objeto luego de llamar a un método, e incluso hacerlo según el valor que devuelve, no permite definir transiciones cuando se lanzan excepciones esperadas, y mucho menos según el tipo de la excepción. Definir transiciones basadas en excepciones esperadas permitiría seguir utilizando objetos de forma segura luego de que sus métodos fallen, dado que la herramienta limitaría los métodos disponibles según lo intencionado por el desarrollador. A su vez, daría visibilidad a que estas excepciones pueden suceder, dejaría definido el estado del objeto posterior a ellas y haría que futuros cambios al programa contemplen estas posibilidades. Esta limitación está reconocida por la documentación de \textit{JaTyC}, como vimos en la sección~\ref{limitaciones}, pero de todos modos nos pareció interesante mencionarla.
 
 Un pequeño ejemplo que muestra la utilidad de dar soporte a excepciones protocolizadas puede verse en la Figura~\ref{exp:exception-stack}. En ella se aprecia la implementación de una pila simple como las mostradas anteriormente, con la diferencia de que lanza excepciones ante llamadas a operaciones inválidas; en particular, al desapilar cuando la pila está vacía y al apilar cuando está llena. Luego, el código cliente instancia un \texttt{Stack} e intenta llamar a \texttt{pop()} a pesar de que todavía está vacío. El cliente, a sabiendas de que el \texttt{Stack} puede lanzar una excepción de tipo \texttt{InvalidOperationException}, utiliza una estructura \textit{try-catch} y, en el bloque \textit{catch}, continúa utilizando la pila.
 

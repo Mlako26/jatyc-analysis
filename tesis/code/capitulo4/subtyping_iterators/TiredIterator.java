@@ -21,5 +21,5 @@ public class TiredIterator implements Iterator {
   }
 
   public boolean hasNext() { return this.index < this.items.length; }
-  public void rest() {return;}
+  public void rest() { return; }
 }

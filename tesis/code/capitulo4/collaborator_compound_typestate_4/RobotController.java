@@ -8,5 +8,5 @@ public class RobotController {
 		this.robot = new Robot();
 	}
 
-	public void turnOff() {return;}
+	public void turnOff() { return; }
 }

@@ -6,15 +6,15 @@ Estos potenciales errores en programas pueden ser agrupados en diferentes catego
 
 De no cumplir con el protocolo de un objeto al usar sus métodos pueden generarse excepciones inesperadas, y en algunos casos el comportamiento de los mismos puede ser indefinido. Es por esto que cobran importancia las herramientas de detección de incumplimiento de \textit{object protocols}, las cuales, analizando el código estática o dinámicamente, permiten avisarle lo antes posible al desarrollador de un potencial error.
 
-En este trabajo enfocaremos nuestro estudio en una de estas herramientas llamada \textbf{Java Typestate Checker}\cite{jatyc:github}. \textit{JaTyC} analiza código de Java estáticamente para determinar si el uso de un objeto por parte de algún cliente rompe el protocolo del mismo. Estos protocolos son definidos por los mismos programadores a través de \textbf{Typestates}, los diferentes estados por los que puede pasar el objeto y los métodos habilitados en cada uno.
+En este trabajo enfocaremos nuestro estudio en una de estas herramientas llamada \textbf{Java Typestate Checker}\cite{jatyc:github}. \textit{JaTyC} analiza código de Java estáticamente para determinar si el uso de un objeto por parte de algún cliente rompe el protocolo del mismo. Estos protocolos son definidos por los mismos programadores a través de \textbf{typestates}, los diferentes estados por los que puede pasar el objeto y los métodos habilitados en cada uno.
 
 Está basada en \textbf{Mungo}\cite{mungo:website}, un conjunto de herramientas de investigación universitarias centradas en la verificación de protocolos, agregando mejoras y funcionalidades innovadoras\cite{jatyc:mungo-comparison}. A su vez, está escrita como plugin y mencionada en la documentación oficial del \textbf{Checker Framework}\cite{checker-framework}, en el que confían empresas tales como Amazon\cite{aws:crypto-policy-compliance-checker}\cite{aws:kms-compliance-checker} y que ha sido utilizado en incontables publicaciones. En ese sentido, \textit{JaTyC} se posiciona como uno de los analizadores más flexibles y contemporáneos para \textit{object protocols} en Java.
 
-A lo largo de esta investigación realizaremos múltiples pruebas con la herramienta, aprendiendo sobre su poder de expresión, las garantías que provee y sus limitaciones. Buscamos mejorar el entendimiento del alcance de \textit{JaTyC}, y a su vez de la verificación de \textit{object protocols} a través de typestates en general.
+A lo largo de esta investigación realizaremos múltiples pruebas con la herramienta, aprendiendo sobre su poder de expresión, las garantías que provee y sus limitaciones. Buscamos mejorar el entendimiento del alcance de \textit{JaTyC}, y a su vez de la verificación de \textit{object protocols} a través de \textit{typestates} en general.
 
 \section{Estructura de la Tesis}
 
-En el capítulo 2 se dará un poco de contexto teórico y práctico alrededor de los \textit{object protocols} y typestates. Se mencionarán publicaciones relacionadas y herramientas/lenguajes predecesoras a \textit{JaTyC}.
+En el capítulo 2 se dará un poco de contexto teórico y práctico alrededor de los \textit{object protocols} y \textit{typestates}. Se mencionarán publicaciones relacionadas y herramientas/lenguajes predecesoras a \textit{JaTyC}.
 
 El capítulo 3 se centrará en la herramienta, explicando qué es y cómo se usa. Se mencionará además cómo funciona internamente, cuál es su algoritmo de análisis estático de código, y cómo se apoya en el \textit{Checker Framework}.
 

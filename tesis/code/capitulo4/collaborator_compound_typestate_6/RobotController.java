@@ -8,10 +8,11 @@ public class RobotController {
 		this.robot = robot;
 	}
 
-	public @Ensures("TopLeft") Robot getRobot() { return this.robot; }
-	public boolean canMoveRobot() { return true; }
-	public void run() { 
+  public void run() { 
     this.robot.moveRight();
 		this.robot.moveLeft();
   }
+
+	public @Ensures("TopLeft") Robot getRobot() { return this.robot; }
+	public boolean canMoveRobot() { return true; }
 }

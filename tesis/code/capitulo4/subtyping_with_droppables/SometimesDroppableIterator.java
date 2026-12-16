@@ -1,5 +1,4 @@
-import jatyc.lib.Typestate;
-import jatyc.lib.Nullable;
+import jatyc.lib.*;
 
 @Typestate("SometimesDroppableIterator")
 public class SometimesDroppableIterator implements Iterator {
@@ -20,6 +19,5 @@ public class SometimesDroppableIterator implements Iterator {
   }
 
   public boolean hasNext() { return this.index < this.items.length; }
-
-  public void doNothing() {return;}
+  public void doNothing() { return; }
 }
